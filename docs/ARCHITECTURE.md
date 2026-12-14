@@ -15,7 +15,7 @@
 | UI | Tailwind CSS + shadcn/ui |
 | Validation | Zod |
 | Database | **PostgreSQL 17** (รันใน Docker) + Drizzle ORM + drizzle-kit migrations |
-| Auth | Better Auth (เก็บ user/session ใน Postgres ผ่าน Drizzle adapter) |
+| Auth | เขียนเอง (`docs/plans/login-plan.md` ข้อ A): `node:crypto` scrypt + ตาราง `sessions` + cookie httpOnly ไม่ใช้ Better Auth แกนอยู่ที่ `src/lib/auth/` (PR 1: ยังไม่มีใครเรียก, ดูหัวข้อ 4.1) |
 | File storage | เก็บเสียงที่อัดเป็นไฟล์บนดิสก์ของเครื่อง (`data/recordings/`, mount เป็น volume) |
 | Hosting | เครื่องของผู้ใช้เอง ผ่าน Docker Compose + Tailscale (ดู [DEPLOYMENT.md](DEPLOYMENT.md)) |
 | SRS | `ts-fsrs` |
@@ -138,7 +138,8 @@ english_zero_to_hero/
 - `ALLOWED_IPS`: IPv4/IPv6 และ CIDR คั่นด้วยจุลภาค/ช่องว่าง เช่น `100.101.102.103, 100.64.0.0/10, fd7a:115c:a1e0::/48` รูปแบบผิดแม้รายการเดียว (เช่น `100.64.0.1/10` ที่มี host bit, `*`, hostname, มีพอร์ต) ทำให้ **ทุกคำขอตอบ 500** และ log ชัดเจนว่ารายการไหนผิด (`src/instrumentation.ts` ตรวจตอนเริ่มและ `proxy.ts` ตรวจซ้ำทุกคำขอ; healthcheck จะ unhealthy) ไม่มีทางเผลออนุญาตทุกคน ควรตรวจก่อนด้วย `check-env.sh` ฝั่ง deploy
 - `TRUSTED_PROXIES` (ไม่บังคับ): เครื่องที่เชื่อ `X-Forwarded-For` ได้ ค่าเริ่มต้น `127.0.0.0/8, ::1, 172.16.0.0/12` (loopback + Docker bridge)
 - **จุดบังคับเดียว:** `src/proxy.ts` (Next 16 เรียก `proxy.ts` แทน `middleware.ts` เดิม, รันบน Node.js runtime) ไม่มี `matcher` จึงครอบทุกคำขอ: หน้า, API, `/_next/*`, ไฟล์ใน `public/`, 404 เทสต์ `src/proxy.test.ts` ล้มถ้ามีใครเพิ่ม matcher หรือสร้าง `middleware.ts`
-- **หา IP จริง:** `proxy.ts` ไม่เห็น TCP peer และ Next ใส่ `x-forwarded-for` = peer เฉพาะตอน client ไม่ส่งมาเอง (ปลอมได้) จึงมี hook ใน `src/instrumentation.ts` → `src/lib/access/peer-stamp.ts` ที่ประทับ `x-ezh-peer` (peer จริงของ socket) และ `x-ezh-xff` (XFF ตามที่ได้รับ) ก่อน Next ทำงาน และเขียนทับของที่ client ส่งมา
+- **หา IP จริง:** `proxy.ts` ไม่เห็น TCP peer และ Next ใส่ `x-forwarded-for` = peer เฉพาะตอน client ไม่ส่งมาเอง (ปลอมได้) จึงมี hook ใน `src/instrumentation.ts` → `src/lib/access/peer-stamp.ts` ที่ประทับ `x-ezh-peer` (peer จริงของ socket) และ `x-ezh-xff` (XFF ตามที่ได้รับ) ก่อน Next ทำงาน โดย**ลบทุก header ที่ขึ้นต้น `x-ezh-` ที่ client ส่งมาก่อน** (ทั้งใน `headers` และ `rawHeaders`, ไม่ใช่แค่สามชื่อที่ประทับ; login plan ข้อ E) จึงไม่มีค่า `x-ezh-*` จากภายนอกเหลือให้โค้ดใดเชื่อ
+- **proxy ใน production build (ผล spike 2026-12-14, `docs/plans/login-plan.md` ข้อ E):** ใน image ของ production (standalone) `proxy.ts` รันบน Node runtime (`process.env.NEXT_RUNTIME = nodejs`, `.next/server/functions-config-manifest.json` บอก `"runtime": "nodejs"`) อยู่ใน process และ `globalThis` เดียวกับหน้าและ route จึงเรียก `getDb()` ได้และได้ pool เดียวกัน (`src/db/client.ts`, `max: 10`) ไม่มี pool ที่สอง และ header ที่ proxy แก้ด้วย `NextResponse.next({ request: { headers } })` ถึง `headers()` ของ route
 - **กติกา (`src/lib/access/client-ip.ts`):** peer ไม่ใช่ proxy ที่เชื่อ → ตัดสินด้วย peer และไม่สนใจ header; peer เป็น proxy ที่เชื่อและไม่มี XFF → คำขอจากเครื่อง host เอง (เบราว์เซอร์ที่ `127.0.0.1:3100`, healthcheck, `make prod-status`) **อนุญาตเสมอ**; peer เป็น proxy และมี XFF → ตัดสินด้วยค่าขวาสุดของ XFF (ที่ `tailscale serve` ตั้งเป็น IP ของอุปกรณ์ใน tailnet); **"เครื่อง host เอง" ต้องไม่มี proxy header เลย** (`x-forwarded-*`, `forwarded`, `x-real-ip`, `tailscale-*`; stamp `x-ezh-proxy` บันทึกชื่อที่มากับคำขอ) ถ้ามี header เหล่านี้แต่ไม่มี XFF ที่ใช้ได้ → ปฏิเสธ (หน้าแสดง "ไม่ทราบ"); ไม่มี stamp หรืออ่านไม่ออก → ปฏิเสธ (fail closed); ช่วงที่ครอบทุกเลข (`/0`) ถูกปฏิเสธ และช่วงกว้างกว่า /8 (IPv4) หรือ /16 (IPv6) ขึ้นคำเตือน
 - ปฏิเสธ = HTTP 403 หน้าไทย/อังกฤษสั้นๆ พร้อม IP ที่เห็น และ log หนึ่งบรรทัดต่อ IP ต่อนาที (เพดานรวม 20 บรรทัด/นาที)
 - ความเสี่ยงที่เหลือ: ใครก็ตามที่เข้า `127.0.0.1:3100` บนเครื่อง host ได้ (หรือ container อื่นใน bridge เดียวกัน) ถือว่าเชื่อได้; ถ้า `tailscale serve` ไม่ตั้ง XFF ให้ (โค้ดของ Tailscale ตั้งเสมอสำหรับคำขอจาก tailnet) ค่าที่ client ส่งมาจะถูกใช้; WebSocket ของ HMR ใน dev ไม่ผ่าน proxy (prod ไม่มี WebSocket)
@@ -231,11 +232,16 @@ english_zero_to_hero/
 ## 4. Data Model (ข้อมูลผู้ใช้)
 
 ```
--- Better Auth จัดการเอง: user, session, account, verification
--- (ตอนนี้ยังไม่ได้ติดตั้ง Better Auth จนถึง Milestone 2: มีเฉพาะตาราง user ที่ `src/db/auth-schema.ts`
---  โครงสร้างตรงกับ core schema ของ Better Auth เพื่อให้ FK ใช้งานได้ตั้งแต่ตอนนี้
---  user: id text PK, name text, email text UNIQUE, email_verified bool default false, image text,
---  created_at/updated_at timestamptz default now(); session/account/verification เพิ่มพร้อม Better Auth)
+-- บัญชีและการเข้าสู่ระบบ (`src/db/auth-schema.ts`, docs/plans/login-plan.md ข้อ B, migration 0014):
+user           id text PK, name text, email text NULL UNIQUE (+ unique lower(email); แถว local คงค่าเดิม), email_verified bool, image text,
+               created_at/updated_at timestamptz default now(),
+               login_name text NULL (ชื่อที่แสดง), login_key text NULL UNIQUE (ชื่อที่ใช้เทียบ; NULL = ยังเข้าสู่ระบบไม่ได้),
+               is_owner bool NOT NULL default false, UNIQUE INDEX user_one_owner ON (is_owner) WHERE is_owner (เจ้าของได้คนเดียว),
+               CHECK(login_name กับ login_key เป็น NULL พร้อมกันหรือมีค่าพร้อมกัน)
+user_password  user_id PK FK→user cascade, hash text CHECK(LIKE 'scrypt$%'), changed_at timestamptz
+               -- import เป็นค่าได้เฉพาะ src/lib/auth/**, src/db/queries/auth.ts, scripts/users.ts (ESLint) และไฟล์ที่ได้รับยกเว้นเดิมของ srs
+sessions       id text PK CHECK(~ '^[0-9a-f]{64}$') (= sha256 ของ token; token อยู่ใน cookie เท่านั้น), user_id FK→user cascade,
+               created_at, last_seen_at, expires_at timestamptz NOT NULL, INDEX(user_id)
 
 profiles       user_id PK→user, display_name, start_date date, current_day int, timezone text, accent text(us|uk), updated_at
 progress       user_id, day int, status text(not_started|in_progress|done), score double, started_at timestamptz, completed_at timestamptz, updated_at
@@ -282,7 +288,7 @@ reminder_settings   user_id PK, enabled bool, remind_at time, types text[], upda
 - `score`, `stability`, `difficulty` เป็น `double precision` (ไม่ใช้ `real` เพื่อกันค่าคลาดเคลื่อน)
 - ทุกตารางที่มี `created_at`: `timestamptz NOT NULL DEFAULT now()`; `updated_at` (`NOT NULL DEFAULT now()`) อยู่ที่ `profiles`, `progress`, `srs_cards`, `streaks`, `reminder_settings` แอปเป็นคนอัปเดตค่าตอนเขียน ไม่มี trigger
 - ทุก `user_id` เป็น `text NOT NULL` FK `ON DELETE CASCADE`
-- `user`: unique ทั้ง `email` และ unique index บน `lower(email)` (อีเมลซ้ำแบบตัวพิมพ์เล็กใหญ่ไม่ได้)
+- `user`: unique ทั้ง `email` และ unique index บน `lower(email)` (อีเมลซ้ำแบบตัวพิมพ์เล็กใหญ่ไม่ได้) ตั้งแต่ migration 0014 `email` เป็น NULL ได้ (ผู้เรียนที่เพิ่มทีหลังไม่มีอีเมล)
 - `profiles`: `display_name` nullable, `start_date` NOT NULL ไม่มี default (ผู้เรียนเลือกตอน onboarding), `current_day` default 1 + CHECK 1..365, `timezone` NOT NULL default `Asia/Bangkok`, `accent` NOT NULL default `us`
 - `progress`: `status` default `not_started`; `score`, `started_at`, `completed_at` nullable; CHECK `day` 1..365; CHECK `status = 'done'` ต้องมี `completed_at` (ไม่ได้ CHECK ช่วงของ `score` เพราะยังไม่ได้กำหนดสเกล)
 - `attempts`: `id` default `gen_random_uuid()` (client ส่ง id มาเองได้); NOT NULL: `day` (CHECK 1..365), `skill`, `exercise_type`, `correct`; `tags` default `{}` (รายการสิ่งที่ข้อนี้ฝึก เช่น `phoneme:ae`, `vocab:v-cat` ดู [PROGRESS.md](PROGRESS.md)); `source` default `lesson`; `duration_ms` nullable + CHECK >= 0; `session_id`, `score`, `answer` nullable
@@ -300,6 +306,22 @@ reminder_settings   user_id PK, enabled bool, remind_at time, types text[], upda
 **คะแนนทุกค่าเป็นเศษส่วน 0..1** (`attempts.score`, `progress.score`, คะแนน checkpoint) ไม่ใช่เปอร์เซ็นต์ ข้อที่ไม่ให้คะแนน (พูดแล้วประเมินตัวเอง, `free_write`) เก็บ `score = NULL` และถูกตัดออกจากคะแนนบท การหาจุดอ่อน และความแม่นยำรายทักษะ `attempts` จะมีคอลัมน์ `attempt_no` (1 = ตอบครั้งแรก, 2 = รอบทวนท้ายบท); คะแนนและจุดอ่อนใช้เฉพาะ `attempt_no = 1`
 
 `exercise_id` และ `vocab_id` เป็น ID แบบ string ที่กำหนดไว้ในไฟล์ content (เช่น `d001-pron-01`) จึงผูกกับ git ได้โดยตรง
+
+## 4.1 แกนของการเข้าสู่ระบบ (`src/lib/auth/`)
+
+แผนทั้งหมด: `docs/plans/login-plan.md` PR 1 สร้างแกนนี้และตาราง **แต่ยังไม่มีใครเรียก** แอปยังเปิดให้ผู้เรียน `local` เหมือนเดิม (`getCurrentUserId()` ไม่เปลี่ยน) route login, ด่านใน proxy และ `getCurrentUserId()` จาก cookie มาใน PR 4
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `password.ts` | `scrypt` N=2^15, r=8, p=1, salt 16 byte, ผล 32 byte, `maxmem` 64 MiB (ค่าเริ่มต้น 32 MiB ของ Node ไม่พอ) รหัสผ่าน NFKC ก่อน (ไม่ trim ไม่แปลงตัวพิมพ์) เก็บเป็น `scrypt$15$8$1$<salt b64>$<hash b64>` (พารามิเตอร์ติดไปกับ hash: เปลี่ยนค่าทีหลังได้ `needsRehash` บอกว่าแถวไหนต้องทำใหม่) เทียบด้วย `timingSafeEqual`; `verifyPassword(pw, null)` (ชื่อที่ไม่มี) รัน scrypt หนึ่งครั้งกับ `DUMMY_HASH` ค่าเดียวกันแล้วตอบ false scrypt ทุกครั้งผ่านคิว `serial-queue.ts` (ทำทีละหนึ่ง รอได้ 8 เกินนั้น `AuthBusyError` → route ตอบ 503 + `Retry-After: 2`) |
+| `name.ts` | `displayName` (NFC, trim, ช่องว่างเหลือหนึ่ง, 1–40 code point, ห้ามอักขระ `Cc`/`Cf`) และ `loginKey` (NFKC → ตัวเล็ก → NFKC → trim → ช่องว่างเหลือหนึ่ง: สระอำสองแบบได้ key เดียว) |
+| `session.ts` | token = `randomBytes(32)` base64url (43 ตัว) อยู่ใน cookie `ezh_session` เท่านั้น ฐานข้อมูลเก็บ `sha256(token)` hex; อายุ 365 วันนับจากการต่ออายุล่าสุด `readSession` ต่ออายุเมื่อการต่ออายุล่าสุดเก่ากว่า 1 วัน (UPDATE หนึ่งครั้ง, คืน `renewed: true` ให้ผู้เรียกส่ง cookie ใหม่); ลบทีละเครื่อง, ทุกเครื่องของคนหนึ่ง (`deleteUserSessions`), และแถวหมดอายุครั้งละ ≤ 100 |
+| `throttle.ts` | กฎเดียว: ต่อคู่ (IP, login key) ผิดครบ 5 ครั้งใน 15 นาที → ปฏิเสธพร้อม `retryAfterSec` จนครั้งผิดแรกพ้น 15 นาที; สำเร็จ = ล้างตัวนับของคู่นั้น; ในหน่วยความจำ ≤ 1000 คู่ (เต็มแล้วทิ้งคู่ที่หมดอายุก่อน แล้วคู่ที่ยังไม่ถูกบล็อกที่เก่าที่สุด) |
+| `login.ts` | `attemptLogin`: throttle **ก่อน**อ่านฐานข้อมูลหรือ scrypt → หาตาม `loginKey` → scrypt หนึ่งครั้ง (dummy ถ้าไม่มีชื่อหรือยังไม่มีรหัส) → session คำตอบผิดชื่อกับผิดรหัสเหมือนกัน |
+| `accounts.ts` | `setLoginName` (ชื่อที่ key ชนกับคนอื่น = `NameTakenError` "มีชื่อนี้แล้ว (ไม่สนตัวพิมพ์ใหญ่เล็กและช่องว่าง)"; unique index กันซ้ำอีกชั้น), `setPassword` (hash แล้วเก็บ + ลบทุก session ของคนนั้นในธุรกรรมเดียว), `findLogin`, `loginDeps` |
+| `errors.ts`, `store-guard.ts` | `NotSignedInError`, `AuthBusyError`, `NameTakenError`, `InvalidNameError`, `AuthStoreError`: error ของ Drizzle มี parameter ของ query (session id, hash) จึงถูกแทนด้วยป้าย + รหัส error ของ Postgres เท่านั้น ไม่มี `cause` แกนนี้ไม่ log อะไรเลย |
+
+query อยู่ที่ `src/db/queries/auth.ts` (รับ session id ที่ hash แล้วเท่านั้น) `restore.sh` ลบทุกแถว `sessions` ในธุรกรรมเดียวกับการ restore (`scripts/prod/restore-clear-sessions.sql`; dump ที่ไม่มีตารางนี้ = ไม่ทำอะไร)
 
 ## 5. Flow ของ Lesson Player
 
@@ -409,7 +431,7 @@ Response `200` (`CompleteCheckpointResponse`): `{ result: { sessionId, afterDay,
 
 #### รายละเอียดฝั่ง server (`src/lib/server/`)
 
-- ผู้ใช้ปัจจุบัน: `getCurrentUserId()` (`current-user.ts`) คืน `"local"` และสร้างแถว `user` กับ `profiles` (`start_date` = วันนี้ตามเวลา Asia/Bangkok, `current_day` 1) ตอนเรียกครั้งแรก ปลอดภัยเมื่อเรียกพร้อมกัน; Better Auth ใน M2 แก้เฉพาะฟังก์ชันนี้
+- ผู้ใช้ปัจจุบัน: `getCurrentUserId()` (`current-user.ts`) คืน `"local"` และสร้างแถว `user` กับ `profiles` (`start_date` = วันนี้ตามเวลา Asia/Bangkok, `current_day` 1) ตอนเรียกครั้งแรก ปลอดภัยเมื่อเรียกพร้อมกัน; PR 4 ของ `docs/plans/login-plan.md` เปลี่ยนเป็นอ่าน cookie + `sessions` (หัวข้อ 4.1)
 - โหลดบทเรียนและคำศัพท์ที่สอนแล้วต่อวันครั้งเดียวต่อ request; เขียนแถวตามลำดับ `id` (ผลลัพธ์ยังเรียงตาม request) และ retry transaction เมื่อเกิด deadlock/serialization failure (`40P01`/`40001`); แต่ละรายการอยู่ใน savepoint ของตัวเอง; อ่าน `profiles` แบบ `FOR SHARE` ส่วนจบบทล็อกแบบ `FOR UPDATE` เพื่อไม่ให้รายการวัน N+1 ถูกตอบ `locked_day` ผิดตอนวัน N กำลัง commit
 - logic อยู่ใน `handlePostAttempts(body, {db, userId, now})` และ `handleCompleteLesson(...)` ที่คืน `{ status, body }`; route (`src/app/api/**`) แค่ parse JSON (อ่านไม่ออก = `400 {error:"invalid_json"}`) แล้วเรียก handler
 - ตารางบทบาทของ `source` อยู่ที่ `src/lib/progress/sources.ts` (`SOURCE_ROLES`): handler ตัดสินด้วย `hasRole(source, "touchesProgress")` ไม่ใช่ `if` ตาม source `practice` ไม่เข้า `firstCreated` จึงไม่เรียก `markInProgress`/`refreshDoneScore` ไม่สร้างหรือแก้แถว `progress` เลย และคะแนนบทกรอง `source = 'lesson'`

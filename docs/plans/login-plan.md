@@ -1,6 +1,6 @@
 # แผน: เข้าสู่ระบบด้วยชื่อและรหัสผ่าน และผู้เรียนคนที่สอง
 
-สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน ยังไม่มีโค้ด เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
+สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน **PR 1 ทำแล้วใน branch `feat/login-core` (2026-12-14, ยังไม่ merge): spike ได้กิ่ง 1 (ข้อ E), ผลและสิ่งที่ตัดสินระหว่างทำอยู่ที่ข้อ L.1** เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
 
 ## สรุปสำหรับเจ้าของ (ภาษาง่าย)
 
@@ -179,6 +179,35 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 - **กิ่ง 2 (a หรือ c ไม่ผ่าน):** proxy ตรวจแค่ว่ามี cookie `ezh_session` ที่รูปถูก (43 ตัว base64url) ไม่มี = redirect/401 เหมือนกิ่ง 1; การตรวจจริงอยู่ที่ `getCurrentUserId()` เท่านั้น (cookie ปลอม/หมดอายุ → `NotSignedInError` → helper ของหน้า redirect, `runJsonRoute` 401) ต่ออายุทำได้เฉพาะใน route handler (server component ตั้ง cookie ไม่ได้): `runJsonRoute` และ route login แนบ `Set-Cookie` เมื่อถึงรอบต่ออายุ (ผู้เรียนส่งคำตอบทุกวันที่ใช้ จึงต่ออายุได้ทัน) ไม่มี DB ใน proxy เลย
 - ทั้งสองกิ่ง: เทสต์ตัวตรวจ route/page, helper ของหน้า, และ e2e เหมือนกัน
 
+**ผล spike (2026-12-14, PR 1) — ใช้กิ่ง 1**
+
+วิธี: แก้ชั่วคราวใน branch แล้ว revert (ไม่อยู่ใน diff สุดท้าย): `src/proxy.ts` เมื่อ path เป็น `/api/spike` เรียก `getDb()` + `select pg_backend_pid()` เก็บ object ของ db ไว้บน `globalThis` ใส่ request header `spike-proxy-mark` ด้วย `NextResponse.next({ request: { headers } })` และ response header `x-spike-proxy-runtime`; route ชั่วคราว `src/app/api/spike/route.ts` ตอบว่า pool มีอยู่ก่อน route เรียก `getDb()` หรือไม่, object เดียวกับของ proxy หรือไม่, header ที่ได้, pid ของ connection และจำนวน connection ของฐานข้อมูล build แบบ job `prod-image` ของ CI (`target: prod`):
+
+```
+docker build --target prod -t ezh-spike-app:latest .        # log: "ƒ Proxy (Middleware)"
+docker network create ezh-spike-net
+docker run -d --name ezh-spike-pg --network ezh-spike-net -e POSTGRES_USER=ezh -e POSTGRES_PASSWORD=<สุ่ม> -e POSTGRES_DB=ezh_spike postgres:17-alpine
+docker run --rm --network ezh-spike-net -e DATABASE_URL=... ezh-spike-app:latest node migrate.mjs      # applied 14 migration(s)
+docker run -d --name ezh-spike-app --network ezh-spike-net -e DATABASE_URL=... -p 127.0.0.1:3198:3000 ezh-spike-app:latest
+curl -s -D - http://127.0.0.1:3198/api/spike        (3 ครั้ง ผลเหมือนกัน)
+```
+
+ผลที่เห็น (ครั้งแรก):
+
+```
+x-spike-proxy-runtime: nodejs
+x-spike-proxy-node: 26.13.1
+x-spike-proxy-pid: 89
+{"routeRuntime":"nodejs","routeMark":"5b8ba83c-…","poolExistedBeforeRouteCall":true,"sameDbObjectAsProxy":true,
+ "headerFromProxy":"5b8ba83c-…","proxyPidHeader":"89","routePid":89,"clientConnectionsSeenByRoute":1}
+```
+
+- **(a) ผ่าน:** proxy ใน standalone build รันบน Node (`NEXT_RUNTIME=nodejs`; `.next/server/functions-config-manifest.json` ใน image: `"/_middleware": { "runtime": "nodejs", matcher "^.*$" }`) และ query Postgres ด้วย `getDb()` ได้ (อ่าน `DATABASE_URL` ได้, `postgres` อยู่ใน bundle)
+- **(b) ผ่าน (บันทึกเท่านั้น):** header ที่ proxy ใส่ถึง `headers()` ของ route (`headerFromProxy` = ค่าของ proxy)
+- **(c) ผ่าน:** proxy กับ route ใช้ `globalThis` และ pool เดียวกัน (`sameDbObjectAsProxy: true`, pool มีอยู่ก่อน route เรียก, route ได้ connection เดียวกับ proxy pid 89, มี 1 connection) หลังเปิด `/settings` และ `/` แล้ว connection ของแอปรวม 10 = `max` ของ pool เดียว (`max_connections` ของ postgres 100) `docker stop` ของแอปจบใน 0.2 วินาที (exit 143 = SIGTERM เหมือนวันนี้)
+- ลบทุกอย่างที่เริ่มแล้ว (container, network, image `ezh-spike-app`) และ revert การแก้ชั่วคราว ไม่ได้ใช้ project `ezh_prod`, `.env.prod` หรือฐานข้อมูล `english_zero_to_hero`
+- **ยังไม่ได้ตรวจใน spike:** proxy ตอนฐานข้อมูลล่ม (กิ่ง 1 ต้องตอบหน้าไทย/503 เอง: ทำและเทสต์ใน PR 4), พฤติกรรมเมื่อคำขอพร้อมกันมากจน pool เต็ม (proxy กับหน้าแย่ง 10 connection เดียวกัน; ตรวจใน PR 4 ด้วย e2e)
+
 ## F. ออฟไลน์และตัวเครื่อง
 
 ### F.1 ทุกที่ที่เครื่องเก็บข้อมูล
@@ -298,7 +327,7 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 
 | PR | ขอบเขต | ไฟล์หลัก | เทสต์ | เจ้าของเห็นอะไรหลัง merge |
 |---|---|---|---|---|
-| 1 | **spike** (ข้อ E, ทำก่อนและบันทึกผล) + schema/migration (ข้อ B) + แกน auth ที่ยังไม่มีใครเรียก (password, name, session store, throttle, คิว scrypt, `NotSignedInError`) + peer-stamp ลบ `x-ezh-*` + `restore.sh` ล้าง `sessions` | `src/db/auth-schema.ts`, `schema.ts`, `migrations/0014_*`, `src/lib/auth/*`, `src/db/queries/auth.ts`, `peer-stamp.ts`, `restore.sh`, ESLint rule | migration int, unit/int ของ auth, `peer-stamp.test.ts`, `prod-scripts.test.ts` (restore) | ไม่มีอะไรเปลี่ยน |
+| 1 ✅ | **spike** (ข้อ E, ทำก่อนและบันทึกผล; ผล: กิ่ง 1) + schema/migration (ข้อ B) + แกน auth ที่ยังไม่มีใครเรียก (password, name, session store, throttle, คิว scrypt, `NotSignedInError`) + peer-stamp ลบ `x-ezh-*` + `restore.sh` ล้าง `sessions` | `src/db/auth-schema.ts`, `schema.ts`, `migrations/0014_login.sql`, `src/lib/auth/*`, `src/db/queries/auth.ts`, `peer-stamp.ts`, `restore.sh`, ESLint rule | migration int, unit/int ของ auth, `peer-stamp.test.ts`, `prod-scripts.test.ts` (restore) | ไม่มีอะไรเปลี่ยน |
 | 2 | คำสั่ง `user-owner`, `user-password`, `user-list` | `scripts/users.ts`, `Makefile`, `Dockerfile` (`users.mjs`), `DEPLOYMENT.md` | int (stdin ปลอม), `tty.test.ts`, `prod-scripts.test.ts` | ตั้งชื่อ/รหัสของตัวเองได้ (`make prod-user-owner`) แอปยังเปิดเหมือนเดิม |
 | 3 | ผูกคิวกับผู้เรียน + generation ของ worker + `learner-claim` (ยังมีแค่ `local`) | `queue-store.ts`, `idb-store.ts`, `http-sink.ts`, `OfflineQueue.tsx`, `PendingQueueCard.tsx`, `route-client.ts`, `AccentPicker.tsx`, `src/lib/sw/*`, `src/app/layout.tsx`, `route.ts` | unit คิว/worker, `http-sink.persist.test.ts`, `script.test.ts`, ตัวตรวจ `fetch` | ไม่มี |
 | 4 | **บังคับ login**: `/login` + หน้า "ยังไม่ได้ตั้งบัญชี", `/api/auth/login`/`logout`, ด่านใน proxy ตามกิ่งของ spike, `getCurrentUserId()` จาก cookie, helper ของหน้า + ตัวตรวจ, ชื่อ/ออกจากระบบใน `/settings`, smoke, e2e setup + `login.spec.ts` + offline (2) | `src/proxy.ts`, `public-paths.ts`, `current-user.ts`, `route.ts`, `page-errors.ts`, `src/app/**` (catch), `src/app/login/*`, `src/app/api/auth/*`, settings, `smoke.sh`, `playwright.config.ts`, `e2e/*`, `Makefile` (ci/e2e สร้างบัญชีทดสอบ), `FEATURE_MAP.md`, `ARCHITECTURE.md` | `proxy.auth.test.ts`, `page-errors.test.ts`, int, e2e ทั้งชุด, CI `prod-image` | **ต้องเข้าสู่ระบบ** (ถ้ายังไม่ได้ทำ PR 2: หน้าบอกคำสั่ง) ข้อมูลเดิมครบ |
@@ -308,6 +337,21 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 **ความปลอดภัยของลำดับ:** บังคับ login (4) มาหลังคำสั่งตั้งรหัส (2) และหลังคิว/cache แยกผู้เรียน (3); สร้างคนที่สอง (6) มาหลังทุกอย่างที่แยกข้อมูล (3, 4, 5) จึงไม่มีช่วงที่มีสองคนแต่คิว/cache/วงเงินยังเป็นของคนเดียว
 
 **ถอยกลับ (พูดตรงๆ):** ก่อน PR 6 (มีผู้เรียนคนเดียว) revert PR 4 ได้ แอปกลับเป็นแบบไม่มี login ข้อมูลไม่เปลี่ยน **หลังมีบัญชีที่สองแล้ว revert การบังคับ login ไม่ปลอดภัย:** `getCurrentUserId()` เดิมคืน `local` ให้ทุกคน แฟนจะเห็นและเขียนข้อมูลของเจ้าของ และคิวของแฟนจะถูกบันทึกเป็นของเจ้าของ ทางที่ปลอดภัยคือแก้ต่อไปข้างหน้า หรือกู้ backup ที่ `make prod-update` ทำก่อนอัปเดต (`make prod-restore`, ย้อนข้อมูลของทุกคนไปเวลานั้น) และระหว่างนั้นปิดการเข้าถึงของแฟนด้วยการเอาเลขของเขาออกจาก `ALLOWED_IPS`
+
+### L.1 PR 1 ทำแล้ว (branch `feat/login-core`, 2026-12-14)
+
+สิ่งที่มี: spike (ข้างบน, กิ่ง 1), migration `0014_login.sql`, `src/lib/auth/*` + `src/db/queries/auth.ts` (ยังไม่มีใครเรียก), ESLint ห้าม import `userPassword`, `peer-stamp.ts` ลบทุก `x-ezh-*`, `restore.sh` ลบทุก session (`scripts/prod/restore-clear-sessions.sql`) รายละเอียดของแกน: `docs/ARCHITECTURE.md` หัวข้อ 4.1
+
+สิ่งที่ตัดสินระหว่างทำ (ไม่ได้อยู่ในแผนเดิม):
+1. **constraint เพิ่มในฐานข้อมูล** (ให้เครื่องกันความผิดพลาด): `sessions.id ~ '^[0-9a-f]{64}$'` (token ดิบเก็บผิดที่ไม่ได้), `user_password.hash LIKE 'scrypt$%'`, `login_name` กับ `login_key` NULL พร้อมกันหรือมีค่าพร้อมกัน
+2. **`attemptLogin` (`src/lib/auth/login.ts`)** ลำดับ throttle → หาชื่อ → scrypt หนึ่งครั้ง → session มีใน PR 1 เพื่อพิสูจน์ด้วยเทสต์ว่า throttle มาก่อน scrypt และชื่อที่ไม่มีรัน dummy; การสร้าง profile ตอน login ครั้งแรกยังไม่ทำ (PR 6) `AuthBusyError` จากคิวไม่นับเป็นการพิมพ์ผิด
+3. **throttle:** login สำเร็จล้างตัวนับของคู่ (IP, key) นั้น; เต็ม 1000 คู่: ทิ้งคู่ที่หมดอายุก่อน แล้วคู่ที่ไม่ถูกบล็อกที่เก่าที่สุด คู่ที่ถูกบล็อกถูกทิ้งเมื่อทุกคู่ถูกบล็อกเท่านั้น (ผู้โจมตีที่อยากล้างตัวนับของตัวเองต้องสร้าง ~1000 คู่ที่ถูกบล็อก ซึ่งแต่ละครั้งผ่านคิว scrypt)
+4. **error ของฐานข้อมูล:** error ของ Drizzle ใส่ parameter ของ query ในข้อความ (session id, hash) แกน auth จึงแปลงทุก error เป็น `AuthStoreError` (ป้าย + รหัส Postgres, ไม่มี `cause`)
+5. **ชื่อ:** ปฏิเสธอักขระ `Cf` (เช่น zero-width space, ตัวกลับทิศ) ด้วย นอกจาก `Cc` เพื่อไม่ให้มีสองชื่อที่ตาเห็นเหมือนกันแต่ key ต่างกัน
+6. **`DUMMY_HASH` เป็นค่าคงที่ในโค้ด** (สร้างครั้งเดียวจาก 32 byte สุ่มที่ทิ้งไปแล้ว) ไม่คำนวณตอนเริ่ม จึงไม่มีครั้งแรกที่ช้ากว่าปกติ
+7. **ESLint:** `src/db/queries/srs.ts` ยังได้รับยกเว้นแบบเดิม (รายการไฟล์ที่ได้รับยกเว้นถูกตรึงโดย `src/lib/srs/eslint-rules.test.ts`) จึง import `userPassword` ได้ ช่องโหว่เล็ก ไม่แก้ใน PR นี้
+8. **ไม่อยู่ใน PR 1:** กติการหัส (ข้อ C: ≥ 8, ไม่เท่าชื่อ, รายการรหัสที่พบบ่อย) ไปอยู่กับคำสั่งใน PR 2
+9. **DEPLOYMENT.md ไม่แก้:** restore ลบ session แต่ยังไม่มี session จนถึง PR 4 เจ้าของจึงไม่เห็นอะไรต่าง เขียนพร้อม PR 4 ("หลัง restore ทุกเครื่องต้องเข้าสู่ระบบใหม่")
 
 **ไฟล์ที่ซ้อนกัน (ห้ามทำคู่ขนาน):** 1 และ 5 (schema/migration); 2 และ 6 (`scripts/users.ts`, `Makefile`); 2, 4, 6 (`Makefile`); 3 และ 4 (`route.ts`, `src/app/layout.tsx`); 4 และ 5 (settings); 4 และ 6 (`e2e/*`, route login, `DEPLOYMENT.md`) ทำคู่ขนานได้เฉพาะ 2 กับ 3 (ไม่มีไฟล์ร่วม) หลัง 1 merge
 
