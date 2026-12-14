@@ -407,6 +407,36 @@ describe("backup.sh", () => {
     expect(run("backup.sh", [], base(cmd, { KEEP: "1", PRUNE: "0" })).code).toBe(0);
     expect(fs.readdirSync(backups)).toHaveLength(4);
   });
+
+  // prod-user-remove leaves one -pre-remove backup per run (scripts/prod/users.sh): its own window of 5, like -pre-update
+  it("-pre-remove backups have their own window of 5: the oldest go, the new one stays, no other label or window is touched", () => {
+    const { cmd } = fakeCompose();
+    const backups = path.join(tmp, "backups");
+    fs.mkdirSync(backups);
+    const others = [name("20200101-000000"), name("20200102-000000", "pre-update"), name("20200103-000000", "pre-restore"), name("20200104-000000", "auto")];
+    others.forEach((n) => fs.writeFileSync(path.join(backups, n), "x"));
+    const old = Array.from({ length: 7 }, (_, i) => name(`2020020${i + 1}-000000`, "pre-remove"));
+    old.forEach((n) => fs.writeFileSync(path.join(backups, n), "x"));
+    const r = run("backup.sh", [], base(cmd, { KEEP: "14", LABEL: "pre-remove" }));
+    expect(r.code).toBe(0);
+    const made = path.basename(r.out.trim().split("\n").pop()!);
+    expect(made).toMatch(/-pre-remove\.dump$/);
+    const left = fs.readdirSync(backups);
+    expect(left.filter((n) => n.endsWith("-pre-remove.dump")).sort()).toEqual([...old.slice(-4), made].sort());
+    expect(others.every((n) => left.includes(n))).toBe(true);
+  });
+
+  it("a manual backup prunes the -pre-remove window too, and an automatic one never does", () => {
+    const { cmd } = fakeCompose();
+    const backups = path.join(tmp, "backups");
+    fs.mkdirSync(backups);
+    const removes = Array.from({ length: 7 }, (_, i) => name(`2020020${i + 1}-000000`, "pre-remove"));
+    removes.forEach((n) => fs.writeFileSync(path.join(backups, n), "x"));
+    expect(spawnSync("sh", [path.join(dir, "prune-backups.sh"), backups, DB, "1", "", "auto"], { encoding: "utf8" }).status).toBe(0);
+    expect(fs.readdirSync(backups).filter((n) => n.endsWith("-pre-remove.dump"))).toHaveLength(7);
+    expect(run("backup.sh", [], base(cmd, { KEEP: "14" })).code).toBe(0);
+    expect(fs.readdirSync(backups).filter((n) => n.endsWith("-pre-remove.dump")).sort()).toEqual(removes.slice(-5));
+  });
 });
 
 describe("restore.sh", () => {
@@ -1487,14 +1517,18 @@ describe("Makefile, Dockerfile, compose: the account commands user-owner / user-
 
   it("prod-user-remove has no backup step of its own: users.sh takes it after checking the database runs (tty.test.ts)", () => {
     expect(recipe("prod-user-remove").body).not.toMatch(/backup/);
-    expect(fs.readFileSync(path.join(repoRoot, "scripts/prod/users.sh"), "utf8")).toMatch(/LABEL=pre-remove PRUNE=0 sh "\$here\/backup\.sh"/);
+    // pruned in its own window of 5 (prune-backups.sh), not kept forever: one file per run used to pile up
+    const users = fs.readFileSync(path.join(repoRoot, "scripts/prod/users.sh"), "utf8");
+    expect(users).toMatch(/LABEL=pre-remove sh "\$here\/backup\.sh"/);
+    expect(users).not.toMatch(/PRUNE=0/);
+    expect(fs.readFileSync(path.join(repoRoot, "scripts/prod/prune-backups.sh"), "utf8")).toMatch(/-pre-remove\\\.dump\\\$" 5$/m);
   });
 
-  it("make e2e adds its two throwaway learners with a pipe through prod-user-add, after the owner (e2e/helpers/auth.ts)", () => {
+  it("make e2e adds its three throwaway learners with a pipe through prod-user-add, after the owner (e2e/helpers/auth.ts)", () => {
     const e2e = makefile.slice(makefile.indexOf("\ne2e: "), makefile.indexOf("\nlint:"));
     const ownerAt = e2e.indexOf("prod-user-owner");
     const adds = [...e2e.matchAll(/\| \$\(E2E_PROD\) prod-user-add/g)];
-    expect(adds).toHaveLength(2);
+    expect(adds).toHaveLength(3);
     for (const a of adds) expect(a.index).toBeGreaterThan(ownerAt);
   });
 

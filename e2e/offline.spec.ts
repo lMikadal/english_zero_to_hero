@@ -14,7 +14,7 @@ import path from "node:path";
 import { expect, request, test, type Page } from "@playwright/test";
 import { SLOW, ensureDayOneFinished, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
 import { CLAIM, E2E_LEARNERS } from "./helpers/auth";
-import { signIn, signOut } from "./helpers/learners";
+import { attemptOwners, endSessions, learnerId, readQueue as readLearnerQueue, signIn, signOut } from "./helpers/learners";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -251,5 +251,55 @@ test.describe("two learners on one device", () => {
     await expect(page.locator("body")).not.toContainText(E2E_LEARNERS.a.name);
     await page.screenshot({ path: info.outputPath("b-offline-no-copy-of-a.png"), fullPage: true });
     await context.setOffline(false);
+  });
+});
+
+// Scene (2) of docs/plans/login-plan.md K: the session ends while the device is offline (expired, a new password, removed
+// on another device: here its row is deleted). Back online, the waiting answers get 401 signed_out and STAY on the device;
+// signing in again on the same device sends them with nothing more to do (the login page makes a full load, a new queue
+// for this learner restores and sends them). Learner C only (A and B belong to two-learners.spec.ts).
+const day1: { sections: { exercises: Ex[] }[] } = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/lessons/day-001.json"), "utf8"));
+const day1Exercises = day1.sections.flatMap((s) => s.exercises);
+const day1UpTo = day1Exercises.findIndex((e) => e.type === "read_passage");
+
+test.describe("the session ends while offline", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("back online the answers are refused 401 and kept; after signing in they are stored with nothing more to do", async ({ page, context }, info) => {
+    test.setTimeout(240_000);
+    const C = E2E_LEARNERS.c;
+    const cId = await learnerId(C.name);
+    expect(cId, "make e2e added learner c").toBeTruthy();
+    await signIn(page, C, "/day/1");
+    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, SLOW);
+    await expect(stepLabel(page)).toBeVisible(SLOW);
+
+    await context.setOffline(true);
+    for (const ex of day1Exercises.slice(0, day1UpTo + 1)) {
+      await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(ex.instruction.th, SLOW);
+      const before = await stepLabel(page).innerText();
+      await playStep(page, ex);
+      await expect.poll(async () => stepLabel(page).innerText(), SLOW).not.toBe(before);
+    }
+    let kept: Awaited<ReturnType<typeof readLearnerQueue>> = [];
+    await expect.poll(async () => (kept = (await readLearnerQueue(page)).filter((r) => r.entry.kind === "attempt")).length, SLOW).toBeGreaterThan(0);
+    const ids = kept.map((r) => r.entry.item!.id);
+    expect(kept.every((r) => r.learner?.id === cId)).toBe(true);
+
+    // the session ends while the device is offline
+    expect(await endSessions(cId!)).toBeGreaterThan(0);
+
+    // back online: the queue sends, the server answers 401 signed_out, and nothing leaves the device
+    const refused = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/attempts" && r.status() === 401, SLOW);
+    await context.setOffline(false);
+    expect(await (await refused).json()).toEqual({ error: "signed_out" });
+    expect((await readLearnerQueue(page)).map((r) => r.entry.item?.id)).toEqual(expect.arrayContaining(ids));
+    expect(await attemptOwners(ids)).toEqual({});
+    await page.screenshot({ path: info.outputPath("signed-out-while-offline.png"), fullPage: true });
+
+    // signing in again on this device: the waiting answers are sent and stored under C, with no other step
+    await signIn(page, C, "/");
+    await expect.poll(async () => (await readLearnerQueue(page)).length, SLOW).toBe(0);
+    await expect.poll(async () => Object.values(await attemptOwners(ids)), SLOW).toEqual(ids.map(() => C.name));
   });
 });

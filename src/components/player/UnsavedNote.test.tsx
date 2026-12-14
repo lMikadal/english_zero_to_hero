@@ -180,3 +180,73 @@ describe("UnsavedNote: a check-in or jigsaw pieces waiting", () => {
     expect(screen.getByRole("status")).toHaveTextContent("มีการเช็คอินและชิ้นจิ๊กซอว์ที่ยังไม่ได้ส่ง");
   });
 });
+
+// The signed-out bar (docs/plans/login-plan.md F.4, I "ระหว่างใช้งานเมื่อได้ 401", L.7): the queue learned from a 401 that the
+// session ended (signed_out) or that another learner is signed in on this device (wrong_learner). The note says the items
+// wait on this device and links to /login?next=<this page>; nothing else changes (no reload, no redirect).
+describe("UnsavedNote: the session ended (401)", () => {
+  const link = () => screen.getByRole("link", { name: "เข้าสู่ระบบ" });
+  const at = (path: string) => window.history.replaceState(null, "", path);
+
+  it("signed_out with the queue kept: one message and a link to sign in that comes back to this page", () => {
+    at("/day/3?from=home");
+    render(<UnsavedNote sink={fakeSink({ pending: 4, pendingAttempts: 3, durable: true, signedOut: true }).sink} />);
+    const note = screen.getByRole("status");
+    expect(note).toHaveTextContent("หลุดจากระบบแล้ว มี 4 รายการยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งเมื่อเข้าสู่ระบบอีกครั้ง");
+    expect(note).not.toHaveTextContent("กลับมาออนไลน์");
+    expect(link()).toHaveAttribute("href", `/login?next=${encodeURIComponent("/day/3?from=home")}`);
+    at("/");
+  });
+
+  it("the link's next goes through the safe next-path rule (never /login itself)", () => {
+    at("/login");
+    render(<UnsavedNote sink={fakeSink({ pending: 1, durable: true, signedOut: true }).sink} />);
+    expect(link()).toHaveAttribute("href", "/login?next=%2F");
+    at("/");
+  });
+
+  it("signed_out with the queue only in this page: says leaving loses them, and the leave prompt stays", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 2, pendingAttempts: 2, durable: false, signedOut: true }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("หลุดจากระบบแล้ว มี 2 รายการยังไม่ได้บันทึก ถ้าออกจากหน้านี้เพื่อเข้าสู่ระบบ รายการเหล่านี้จะหาย");
+    expect(link()).toBeInTheDocument();
+    expect(fire().defaultPrevented).toBe(true);
+  });
+
+  it("wrong_learner: names whose answers wait and says another learner signed in on this device", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 3, pendingAttempts: 3, durable: true, wrongLearner: true, learnerName: "เอ" }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "มีผู้เรียนอีกคนเข้าสู่ระบบในเครื่องนี้ มี 3 รายการของ เอ ยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งเมื่อ เอ เข้าสู่ระบบอีกครั้ง",
+    );
+    expect(link()).toBeInTheDocument();
+  });
+
+  it("wrong_learner with no name and the queue only in this page", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 1, durable: false, wrongLearner: true, learnerName: " " }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "มีผู้เรียนอีกคนเข้าสู่ระบบในเครื่องนี้ มี 1 รายการของหน้านี้ยังไม่ได้บันทึก ถ้าออกจากหน้านี้ รายการเหล่านี้จะหาย",
+    );
+  });
+
+  it("merely offline (no 401): the usual note, no link", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 2, pendingAttempts: 2, durable: true, status: "retrying" }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("จะส่งให้เองเมื่อกลับมาออนไลน์");
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("nothing waiting: nothing shown even if the session ended; and it goes back to the usual note once accepted", () => {
+    const f = fakeSink({ pending: 0, durable: true, signedOut: true });
+    const { container } = render(<UnsavedNote sink={f.sink} />);
+    expect(container).toBeEmptyDOMElement();
+    act(() => f.set({ pending: 1, pendingAttempts: 1 }));
+    expect(link()).toBeInTheDocument();
+    act(() => f.set({ signedOut: false }));
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำตอบ 1 ข้อที่ยังไม่ได้ส่ง");
+  });
+
+  it("never navigates by itself", () => {
+    const before = window.location.href;
+    render(<UnsavedNote sink={fakeSink({ pending: 1, durable: true, signedOut: true }).sink} />);
+    expect(window.location.href).toBe(before);
+  });
+});
