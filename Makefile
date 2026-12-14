@@ -16,7 +16,7 @@ APP_UP = $(shell docker ps -q --filter status=running --filter label=com.docker.
 	--filter "label=com.docker.compose.project.working_dir=$(CURDIR)" 2>/dev/null)
 RUN = $(if $(APP_UP),$(COMPOSE) exec -T app dev-entrypoint.sh,$(COMPOSE) run --rm --no-deps app)
 
-.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate ai-eval-estimate ai-eval ai-eval-doc db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down user-owner user-password user-list prod-user-owner prod-user-password prod-user-list
+.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate ai-eval-estimate ai-eval ai-eval-doc db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down user-owner user-password user-list user-add user-remove prod-user-owner prod-user-password prod-user-list prod-user-add prod-user-remove
 
 help: ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -56,6 +56,12 @@ E2E_PROD = $(MAKE) --no-print-directory PROD_ENV=.env.e2e PROD_PROJECT=ezh_e2e
 # setup sign in with it (e2e/helpers/auth.ts holds the same two values, e2e/helpers/auth.test.ts keeps them equal).
 E2E_OWNER_NAME = e2e-owner
 E2E_OWNER_PASSWORD = throwaway-e2e-pass-4821
+# Two throwaway learners (login PR 6: two people on one phone, e2e/two-learners.spec.ts), added after the owner with
+# prod-user-add and the same pipe; e2e/helpers/auth.ts E2E_LEARNERS holds the same values (e2e/helpers/auth.test.ts).
+E2E_LEARNER_A_NAME = e2e-learner-a
+E2E_LEARNER_A_PASSWORD = throwaway-e2e-a-5307
+E2E_LEARNER_B_NAME = e2e-learner-b
+E2E_LEARNER_B_PASSWORD = throwaway-e2e-b-6618
 
 e2e-init: ## Create .env.e2e (own password, database english_zero_to_hero_e2e, port 3196)
 	@$(MAKE) --no-print-directory prod-init PROD_ENV=.env.e2e PROD_PROJECT=ezh_e2e
@@ -72,6 +78,8 @@ e2e: e2e-init ## Playwright E2E at 360px against a production build, in a throwa
 	@if [ '$(E2E_BUILD)' = 1 ]; then $(E2E_PROD) prod-build; fi
 	$(E2E_PROD) prod-up
 	printf '%s\n%s\n%s\n' '$(E2E_OWNER_NAME)' '$(E2E_OWNER_PASSWORD)' '$(E2E_OWNER_PASSWORD)' | $(E2E_PROD) prod-user-owner
+	printf '%s\n%s\n%s\n' '$(E2E_LEARNER_A_NAME)' '$(E2E_LEARNER_A_PASSWORD)' '$(E2E_LEARNER_A_PASSWORD)' | $(E2E_PROD) prod-user-add
+	printf '%s\n%s\n%s\n' '$(E2E_LEARNER_B_NAME)' '$(E2E_LEARNER_B_PASSWORD)' '$(E2E_LEARNER_B_PASSWORD)' | $(E2E_PROD) prod-user-add
 	SMOKE_LOGIN=1 SMOKE_NAME='$(E2E_OWNER_NAME)' SMOKE_PASSWORD='$(E2E_OWNER_PASSWORD)' sh scripts/prod/smoke.sh http://127.0.0.1:3196
 	@status=0; \
 	E2E_BASE_URL=http://127.0.0.1:3196 \
@@ -140,6 +148,12 @@ user-password: postgres-up ## Dev: a new password for a learner (asks on the ter
 
 user-list: postgres-up ## Dev: list the accounts (names, owner, password set, sessions, last seen; never a hash)
 	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts list
+
+user-add: postgres-up ## Dev: add a learner (asks the name and password on the terminal; the learner may type the password)
+	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts add
+
+user-remove: postgres-up ## Dev: remove a learner and ALL their data (shows what goes, asks for the name typed out; cannot be undone)
+	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts remove
 
 # Not implemented yet: fail loudly instead of faking success.
 audio:       ; @echo "make $@: not implemented yet (PR 7: audio-tts)" >&2; exit 1
@@ -251,6 +265,12 @@ prod-user-password: prod-check ## Set a new password for a learner (forgotten / 
 
 prod-user-list: prod-check ## List the accounts: names, owner, password set, sessions, last seen (never a password or hash)
 	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh list
+
+prod-user-add: prod-check ## Add a learner (your partner): name + password typed on the terminal; their day 1 starts at their first sign-in
+	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh add
+
+prod-user-remove: prod-check ## Remove a learner and ALL their learning data (backup first; type the name to confirm; cannot be undone)
+	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh remove
 
 # Automatic daily backup: a systemd USER timer (no sudo) runs `make prod-backup-auto-run`; prod-up / prod-down add a backup when the
 # newest one is old. Only the real project gets a timer; `make stage-backup-auto-run` runs the same script against the stage stack.

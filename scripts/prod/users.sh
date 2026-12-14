@@ -3,11 +3,14 @@
 #   make prod-user-owner     name + password of the owner (run again to rename or change the password)
 #   make prod-user-password  a new password for a learner; signs that learner out on every device
 #   make prod-user-list      the accounts (names, owner, password set or not, sessions, last seen; never a hash)
-# Usage: users.sh <owner|password|list>   with COMPOSE_CMD (the prod compose command) and MAKE_PREFIX (prod/stage/ci/e2e) set by make.
+#   make prod-user-add       a second learner (a name and a password; the learner may type the password themself)
+#   make prod-user-remove    a learner and ALL their learning data (cannot be undone): a backup of the whole database is
+#                            taken first (label pre-remove, never pruned), and the command asks for the name typed out
+# Usage: users.sh <owner|password|list|add|remove>   with COMPOSE_CMD (the prod compose command) and MAKE_PREFIX (prod/stage/ci/e2e) set by make.
 #
 # The command runs in a one-off container of the `migrate` service (it has DATABASE_URL and opens no port), next to the
 # running app. --no-deps, like the other prod scripts: it never starts the database as a side effect; when the stack is
-# down it says to start the app first (make prod-up) and does nothing. owner / password get THIS terminal: no -T, so `docker compose run` gives the container a TTY and the program
+# down it says to start the app first (make prod-up) and does nothing. owner / password / add / remove get THIS terminal: no -T, so `docker compose run` gives the container a TTY and the program
 # reads the password there in raw mode (nothing on screen, nothing in argv, env, history or logs). `exec` keeps it in the
 # terminal's foreground process group (a background group cannot read the terminal: scripts/prod/tty.test.ts).
 # Without a terminal they refuse, except for the two throwaway test projects: ci (make ci-user-owner with a pipe, the CI
@@ -15,13 +18,14 @@
 # CI=true is passed, and the program still refuses unless the database name ends in _ci, _e2e or _test.
 set -eu
 
-[ "$#" -eq 1 ] || { echo "usage: users.sh <owner|password|list> (ใช้: users.sh <owner|password|list>)" >&2; exit 2; }
+[ "$#" -eq 1 ] || { echo "usage: users.sh <owner|password|list|add|remove> (ใช้: users.sh <owner|password|list|add|remove>)" >&2; exit 2; }
 cmd="$1"
 case "$cmd" in
-  owner|password) ;;
+  owner|password|add|remove) ;;
   list) ;;
-  *) echo "unknown command '$cmd': owner, password or list (คำสั่งที่มี: owner, password, list)" >&2; exit 2 ;;
+  *) echo "unknown command '$cmd': owner, password, list, add or remove (คำสั่งที่มี: owner, password, list, add, remove)" >&2; exit 2 ;;
 esac
+here=$(dirname "$0")
 
 db_running() {
   [ -n "$($COMPOSE_CMD ps --status running -q postgres < /dev/null 2> /dev/null)" ]
@@ -51,4 +55,14 @@ if [ ! -t 0 ]; then
 fi
 
 need_db
+if [ "$cmd" = remove ]; then
+  # removing a learner cannot be undone: a backup of the whole database first (pruning never deletes it). It is taken even
+  # if the owner then cancels; without it, nothing is removed.
+  echo "ทำ backup ของฐานข้อมูลก่อนลบ (a backup first) ..."
+  if ! out=$(LABEL=pre-remove PRUNE=0 sh "$here/backup.sh"); then
+    echo "ERROR: ทำ backup ก่อนลบไม่สำเร็จ จึงไม่ได้ลบอะไร (the backup failed, so nothing was deleted)" >&2
+    exit 1
+  fi
+  echo "backup: $out (กู้คืนได้ด้วย make prod-restore FILE=$out CONFIRM=<ชื่อฐานข้อมูล> ซึ่งย้อนข้อมูลของทุกคน)"
+fi
 exec $COMPOSE_CMD run --rm --no-deps $pipe_env migrate node users.mjs "$cmd"

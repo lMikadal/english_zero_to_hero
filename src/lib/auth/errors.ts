@@ -68,3 +68,16 @@ export class OwnerTakenError extends Error {
     super("มีเจ้าของอีกคนอยู่แล้ว บัญชีเจ้าของมีได้คนเดียว ไม่มีอะไรเปลี่ยน (another learner is already the owner) ส่งข้อความนี้ให้ผู้ช่วย");
   }
 }
+
+/** user-add before the owner has an account (docs/plans/login-plan.md B.3): refused before any question, nothing written. */
+export class NoOwnerError extends Error {
+  override name = "NoOwnerError";
+  constructor() {
+    super("ยังไม่มีบัญชีเจ้าของ ตั้งบัญชีของคุณก่อนด้วย make prod-user-owner (dev: make user-owner) แล้วจึงเพิ่มผู้เรียน ไม่มีอะไรเปลี่ยน (no owner yet)");
+  }
+}
+
+/** user-remove refused (the owner, the last account, no such learner, a table that would block or keep rows): nothing deleted. */
+export class CannotRemoveError extends Error {
+  override name = "CannotRemoveError";
+}

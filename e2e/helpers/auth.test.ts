@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { AUTH_STATE, CLAIM, E2E_OWNER } from "./auth";
+import { AUTH_STATE, CLAIM, E2E_LEARNERS, E2E_OWNER } from "./auth";
 
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 
@@ -38,6 +38,29 @@ describe("e2e owner", () => {
   });
   it("API calls of the specs carry the owner's learner claim", () => {
     expect(CLAIM).toEqual({ "learner-claim": "local" });
+  });
+});
+
+describe("e2e learners (two people on one phone, login PR 6)", () => {
+  const mk = read("Makefile");
+  it("the Makefile adds exactly these two with a pipe through prod-user-add, after the owner and before Playwright", () => {
+    const e2e = mk.slice(mk.indexOf("\ne2e: "), mk.indexOf("\nlint:"));
+    for (const [key, who] of Object.entries(E2E_LEARNERS)) {
+      const K = key.toUpperCase();
+      expect(mk).toMatch(new RegExp(`^E2E_LEARNER_${K}_NAME = ${who.name}$`, "m"));
+      expect(mk).toMatch(new RegExp(`^E2E_LEARNER_${K}_PASSWORD = ${who.password}$`, "m"));
+      const add = e2e.indexOf(`'$(E2E_LEARNER_${K}_NAME)' '$(E2E_LEARNER_${K}_PASSWORD)' '$(E2E_LEARNER_${K}_PASSWORD)' | $(E2E_PROD) prod-user-add`);
+      expect(add, key).toBeGreaterThan(e2e.indexOf("| $(E2E_PROD) prod-user-owner"));
+      expect(add, key).toBeLessThan(e2e.indexOf("--profile e2e run"));
+    }
+  });
+  it("are passwords the account command accepts, and the names differ from the owner's", () => {
+    for (const who of Object.values(E2E_LEARNERS)) {
+      expect([...who.password].length).toBeGreaterThanOrEqual(8);
+      expect(who.password).toMatch(/^throwaway-/);
+      expect(who.name).not.toBe(E2E_OWNER.name);
+    }
+    expect(E2E_LEARNERS.a.name).not.toBe(E2E_LEARNERS.b.name);
   });
 });
 

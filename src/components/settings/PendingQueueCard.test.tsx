@@ -13,13 +13,15 @@ function fakeSink(initial: Partial<SinkState> = {}) {
   };
   const discardAll = vi.fn(() => set({ pending: 0, pendingAttempts: 0, oldestAt: null }));
   const refreshWaiting = vi.fn(async () => {});
+  const discardOthers = vi.fn((id: string) => set({ others: (state.others ?? []).filter((w) => w.id !== id) }));
   const sink = {
     getState: () => state,
     subscribe: (cb: () => void) => (listeners.add(cb), () => void listeners.delete(cb)),
     discardAll,
     refreshWaiting,
-  } as Pick<HttpSink, "getState" | "subscribe" | "discardAll" | "refreshWaiting">;
-  return { sink, set, discardAll, refreshWaiting };
+    discardOthers,
+  } as Pick<HttpSink, "getState" | "subscribe" | "discardAll" | "refreshWaiting" | "discardOthers">;
+  return { sink, set, discardAll, refreshWaiting, discardOthers };
 }
 
 const at = Date.UTC(2026, 11, 5, 3, 30); // 5 Dec 2026 10:30 in Bangkok
@@ -126,6 +128,40 @@ describe("PendingQueueCard", () => {
     expect(screen.getByRole("region", { name: "รายการที่รอส่ง" })).toHaveTextContent(
       "คำตอบที่รอส่งเป็นของผู้เรียนอีกคน เก็บไว้ในเครื่องนี้ และจะส่งเมื่อคนนั้นเข้าสู่ระบบในเครื่องนี้",
     );
+  });
+
+  // docs/plans/login-plan.md F.4, last row (PR 6): the only way to drop someone else's answers, for the owner only
+  // (the owner removed that learner with make prod-user-remove, so they can never be sent)
+  describe("another learner's answers: the owner may drop them, in two steps", () => {
+    const fon = { id: "b2", name: "ฝน", count: 3 };
+
+    it("a learner who is not the owner gets no button for someone else's answers", () => {
+      render(<PendingQueueCard sink={fakeSink({ others: [fon] }).sink} isOwner={false} />);
+      expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    it("the owner: first step names the learner, the second says plainly they are gone for good, then only that learner's go", () => {
+      const f = fakeSink({ others: [fon, { id: "c3", name: "มิ้นท์", count: 1 }] });
+      render(<PendingQueueCard sink={f.sink} isOwner />);
+      fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการของ ฝน" }));
+      expect(f.discardOthers).not.toHaveBeenCalled();
+      const warning = screen.getByText(/ส่งไม่ได้อีก/);
+      expect(warning).toHaveTextContent("คำตอบของ ฝน 3 รายการจะไม่ถูกส่ง และเอากลับมาไม่ได้ ทิ้งเมื่อบัญชีของ ฝน ถูกลบแล้วเท่านั้น (ส่งไม่ได้อีก)");
+      expect(warning).toHaveFocus();
+      fireEvent.click(screen.getByRole("button", { name: "ยืนยัน ทิ้งรายการของ ฝน 3 รายการ" }));
+      expect(f.discardOthers).toHaveBeenCalledWith("b2");
+      expect(screen.queryByText(/มีคำตอบของ ฝน/)).toBeNull();
+      expect(screen.getByText(/มีคำตอบของ มิ้นท์ 1 รายการ/)).toBeInTheDocument();
+    });
+
+    it("the owner can cancel the second step without dropping anything", () => {
+      const f = fakeSink({ others: [fon] });
+      render(<PendingQueueCard sink={f.sink} isOwner />);
+      fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการของ ฝน" }));
+      fireEvent.click(screen.getByRole("button", { name: "ยกเลิก" }));
+      expect(f.discardOthers).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: "ทิ้งรายการของ ฝน" })).toBeInTheDocument();
+    });
   });
 
   it("writes the time in Thai (Buddhist year)", () => {

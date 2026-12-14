@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { buttonClass } from "@/components/ui/button-styles";
 import { getSyncSink, type HttpSink, type WaitingLearner } from "@/lib/offline/http-sink";
 
-type SinkView = Pick<HttpSink, "getState" | "subscribe" | "discardAll"> & Partial<Pick<HttpSink, "refreshWaiting">>;
+type SinkView = Pick<HttpSink, "getState" | "subscribe" | "discardAll"> & Partial<Pick<HttpSink, "refreshWaiting" | "discardOthers">>;
 
 /** "5 ธ.ค. 2569 10:30" in the device's time zone. */
 export function sinceText(at: number): string {
@@ -28,14 +28,55 @@ export const unreadableText = (n: number) => `มี ${n} รายการท�
 /** The server refused the waiting answers as another learner's (401 wrong_learner). */
 export const WRONG_LEARNER_TEXT = `คำตอบที่รอส่งเป็นของ${OTHER_LEARNER} เก็บไว้ในเครื่องนี้ และจะส่งเมื่อคนนั้นเข้าสู่ระบบในเครื่องนี้`;
 
+/** The owner's second step for another learner's answers (docs/plans/login-plan.md F.4, last row). */
+export const othersDiscardWarning = (w: WaitingLearner) => {
+  const name = w.name.trim() || OTHER_LEARNER;
+  return `คำตอบของ ${name} ${w.count} รายการจะไม่ถูกส่ง และเอากลับมาไม่ได้ ทิ้งเมื่อบัญชีของ ${name} ถูกลบแล้วเท่านั้น (ส่งไม่ได้อีก)`;
+};
+
+/**
+ * Another learner's answers waiting here: the line, and for the OWNER only a two-step "drop them" (that learner was removed
+ * with make prod-user-remove, so they can never be sent; nobody else may drop someone else's answers).
+ */
+function OtherLearner({ w, canDiscard, onDiscard }: { w: WaitingLearner; canDiscard: boolean; onDiscard: () => void }) {
+  const name = w.name.trim() || OTHER_LEARNER;
+  const [confirming, setConfirming] = useState(false);
+  const warningRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (confirming) warningRef.current?.focus();
+  }, [confirming]);
+  return (
+    <>
+      <p className="text-sm text-fg">{othersText(w)}</p>
+      {!canDiscard ? null : confirming ? (
+        <>
+          <p ref={warningRef} tabIndex={-1} className="rounded-xl border border-bad/40 bg-bad-soft p-3.5 text-sm text-bad-fg">
+            {othersDiscardWarning(w)}
+          </p>
+          <button type="button" className={buttonClass("primary")} onClick={onDiscard}>
+            ยืนยัน ทิ้งรายการของ {name} {w.count} รายการ
+          </button>
+          <button type="button" className={buttonClass("secondary")} onClick={() => setConfirming(false)}>
+            ยกเลิก
+          </button>
+        </>
+      ) : (
+        <button type="button" className={buttonClass("secondary")} onClick={() => setConfirming(true)}>
+          ทิ้งรายการของ {name}
+        </button>
+      )}
+    </>
+  );
+}
+
 /**
  * /settings: what is still waiting in the offline queue on this device, and the way out when it never empties (an item
  * the server keeps refusing blocks everything behind it, across restarts; docs/ARCHITECTURE.md 5.1). Discarding takes two
  * explicit taps (no browser dialog) and says plainly that those answers will not be saved. Another learner's answers waiting
  * here are only told (whose, how many): they are sent when that learner signs in on this device and cannot be discarded
- * here (docs/plans/login-plan.md F.4). Absent while nothing waits.
+ * here (docs/plans/login-plan.md F.4), except by the owner (`isOwner`), in two steps. Absent while nothing waits.
  */
-export function PendingQueueCard({ sink }: { sink?: SinkView }) {
+export function PendingQueueCard({ sink, isOwner = false }: { sink?: SinkView; isOwner?: boolean }) {
   const s = sink ?? getSyncSink();
   const pending = useSyncExternalStore(s.subscribe, () => s.getState().pending, () => 0);
   const oldestAt = useSyncExternalStore(s.subscribe, () => s.getState().oldestAt ?? null, () => null);
@@ -67,9 +108,7 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
         รายการที่รอส่ง
       </h2>
       {others.map((w) => (
-        <p key={w.id} className="text-sm text-fg">
-          {othersText(w)}
-        </p>
+        <OtherLearner key={w.id} w={w} canDiscard={isOwner && s.discardOthers !== undefined} onDiscard={() => s.discardOthers?.(w.id)} />
       ))}
       {pending > 0 && wrongLearner && <p className="text-sm text-fg">{WRONG_LEARNER_TEXT}</p>}
       {pending > 0 && (

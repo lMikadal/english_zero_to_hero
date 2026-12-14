@@ -7,7 +7,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const repo = path.resolve(import.meta.dirname, "..");
-const FILES = ["scripts/users.ts", "src/lib/auth/terminal.ts", "src/lib/auth/user-commands.ts", "src/lib/auth/password-rules.ts"];
+const FILES = ["scripts/users.ts", "src/lib/auth/terminal.ts", "src/lib/auth/user-commands.ts", "src/lib/auth/password-rules.ts", "src/lib/auth/learners.ts"];
 const text = (f: string) => fs.readFileSync(path.join(repo, f), "utf8").replace(/^\s*\/\/.*$/gm, "");
 
 describe("no password from argv, the environment or a file", () => {

@@ -13,7 +13,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, request, test, type Page } from "@playwright/test";
 import { SLOW, ensureDayOneFinished, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
-import { CLAIM } from "./helpers/auth";
+import { CLAIM, E2E_LEARNERS } from "./helpers/auth";
+import { signIn, signOut } from "./helpers/learners";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -217,4 +218,38 @@ test("a queue the server keeps refusing: /settings shows it and discards it in t
   await page.getByRole("button", { name: /^ยืนยัน ทิ้ง \d+ รายการ$/ }).click();
   await expect(card).toHaveCount(0);
   await expect.poll(async () => (await readQueue(page)).length, SLOW).toBe(0);
+});
+
+/** Is a copy of `pathname` in any of this version's page caches (ezh-<version>-pages-<generation>)? */
+const pageCached = (p: Page, pathname: string) =>
+  p.evaluate(async (want) => {
+    for (const name of await caches.keys()) if (/-pages-\d+$/.test(name) && (await (await caches.open(name)).match(want))) return true;
+    return false;
+  }, pathname);
+
+// Two people on one phone (docs/plans/login-plan.md K offline (3), PR 6): a page learner A opened is stored by the worker;
+// after A signs out and B signs in, B with no connection gets the offline page for it, never A's stored copy. The two
+// throwaway learners are the ones `make e2e` adds (e2e/helpers/auth.ts); the owner's session is not used here.
+test.describe("two learners on one device", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("a page A opened is not shown to B offline: the copies are purged when the learner changes", async ({ page, context }, info) => {
+    test.setTimeout(180_000);
+    await signIn(page, E2E_LEARNERS.a, "/progress");
+    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, SLOW);
+    await page.goto("/progress"); // now under the worker: stored on the way
+    await expect.poll(() => pageCached(page, "/progress"), SLOW).toBe(true);
+
+    await signOut(page);
+    await signIn(page, E2E_LEARNERS.b, "/");
+    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, SLOW);
+    expect(await pageCached(page, "/progress"), "A's copy is gone after the change of learner").toBe(false);
+
+    await context.setOffline(true);
+    await page.goto("/progress");
+    await expect(page.getByRole("heading", { level: 1, name: "ไม่มีการเชื่อมต่อ" })).toBeVisible(SLOW);
+    await expect(page.locator("body")).not.toContainText(E2E_LEARNERS.a.name);
+    await page.screenshot({ path: info.outputPath("b-offline-no-copy-of-a.png"), fullPage: true });
+    await context.setOffline(false);
+  });
 });

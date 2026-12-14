@@ -476,6 +476,12 @@ if [ "$1" = ps ]; then
   [ -n "\${FAKE_DB_DOWN:-}" ] || echo abc123
   exit 0
 fi
+if [ "$1" = exec ]; then
+  echo "ARGS $*" >> "${path.join(tmp, "calls.log")}"
+  [ -z "\${FAKE_DUMP_FAIL:-}" ] || { echo "fake dump failure" >&2; exit 1; }
+  case "$*" in *pg_dump*) printf 'PGDMP-fake-dump-bytes' ;; esac
+  exit 0
+fi
 {
   echo "ARGS $*"
   if [ -t 0 ]; then echo "stdin=terminal"; else echo "stdin=other"; fi
@@ -490,20 +496,32 @@ exit 0
     return bin;
   }
   const calls = () => read(path.join(tmp, "calls.log"));
-  const usersEnv = (prefix: string) => ({ PATH: process.env.PATH ?? "", COMPOSE_CMD: fakeUsersCompose(), MAKE_PREFIX: prefix });
+  const usersEnv = (prefix: string) => ({
+    PATH: process.env.PATH ?? "",
+    COMPOSE_CMD: fakeUsersCompose(),
+    MAKE_PREFIX: prefix,
+    // what PROD_SCRIPT_ENV gives backup.sh (user-remove takes a backup first)
+    DB_NAME: DB,
+    DB_USER: "ezh",
+    BACKUP_DIR: path.join(tmp, "backups"),
+    KEEP: "14",
+  });
+  const backups = () => (fs.existsSync(path.join(tmp, "backups")) ? fs.readdirSync(path.join(tmp, "backups")) : []);
 
-  it.each(["owner", "password"])("%s on a terminal: compose run in the foreground with the terminal, no -T, no CI", (cmd) => {
+  it.each(["owner", "password", "add", "remove"])("%s on a terminal: compose run in the foreground with the terminal, no -T, no CI", (cmd) => {
     const r = onTerminal(`${sh("users.sh", cmd)}; echo rc=$?`, usersEnv("prod"));
     expect(r.out, r.out).toContain("rc=0");
     const c = calls();
     expect(c).toContain(`ARGS run --rm --no-deps migrate node users.mjs ${cmd}`);
     expect(c).toContain("stdin=terminal");
     expect(c).toContain("group=foreground");
-    expect(c).not.toMatch(/ -T\b|CI=/);
+    const runs = c.split("\n").filter((l) => l.startsWith("ARGS run"));
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).not.toMatch(/ -T\b|CI=/);
   });
 
-  it.each(["prod", "stage", "", "e2ex", "xci"])("owner / password without a terminal (%j): refused before compose, Thai + English", (prefix) => {
-    for (const cmd of ["owner", "password"]) {
+  it.each(["prod", "stage", "", "e2ex", "xci"])("owner / password / add / remove without a terminal (%j): refused before compose, Thai + English", (prefix) => {
+    for (const cmd of ["owner", "password", "add", "remove"]) {
       const r = spawnSync("sh", [script("users.sh"), cmd], { env: usersEnv(prefix) as unknown as NodeJS.ProcessEnv, input: "Ploy\nsecret-pw\nsecret-pw\n", encoding: "utf8" });
       expect(r.status, `${prefix} ${cmd}`).not.toBe(0);
       expect(r.stderr).toMatch(/terminal/);
@@ -539,7 +557,44 @@ exit 0
     expect(calls()).not.toMatch(/ARGS (run|up|start)/);
   });
 
-  it.each([["add"], ["remove"], [""], ["owner extra"]])("refuses %j (exit 2, compose never called)", (args) => {
+  // login plan C: "prod-user-remove ทำ prod-backup ก่อนลบ"
+  it("remove: a backup of the database first (label pre-remove, never pruned), then the command with the terminal", () => {
+    const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, usersEnv("prod"));
+    expect(r.out, r.out).toContain("rc=0");
+    const c = calls();
+    const dump = c.indexOf("ARGS exec -T postgres pg_dump");
+    const run = c.indexOf("ARGS run --rm --no-deps migrate node users.mjs remove");
+    expect(dump, c).toBeGreaterThan(-1);
+    expect(run).toBeGreaterThan(dump);
+    expect(backups()).toEqual([expect.stringMatching(new RegExp(`^ezh-${DB}-\\d{8}-\\d{6}-pre-remove\\.dump$`))]);
+    expect(r.out).toMatch(/backup/);
+    expect(r.out).toMatch(/pre-remove\.dump/);
+  });
+
+  it("remove: the backup fails = refused, the command never runs, nothing deleted (Thai + English)", () => {
+    const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, { ...usersEnv("prod"), FAKE_DUMP_FAIL: "1" });
+    expect(r.out, r.out).toContain("rc=1");
+    expect(calls()).not.toMatch(/ARGS run/);
+    expect(r.out).toMatch(/ไม่ได้ลบอะไร/);
+    expect(r.out).toMatch(/nothing was deleted/);
+  });
+
+  it("add takes no backup (it only adds a learner)", () => {
+    onTerminal(`${sh("users.sh", "add")}`, usersEnv("prod"));
+    expect(calls()).not.toMatch(/pg_dump/);
+    expect(backups()).toEqual([]);
+  });
+
+  it.each(["ci", "e2e"])("the %s project: add and remove with a pipe (the e2e learners), remove still backs up first", (prefix) => {
+    for (const cmd of ["add", "remove"]) {
+      const r = spawnSync("sh", [script("users.sh"), cmd], { env: usersEnv(prefix) as unknown as NodeJS.ProcessEnv, input: "Fon\nx\nx\n", encoding: "utf8" });
+      expect(r.status, r.stderr).toBe(0);
+      expect(calls()).toMatch(new RegExp(`ARGS run --rm --no-deps -T -e CI=true migrate node users\\.mjs ${cmd}`));
+    }
+    expect(backups()).toHaveLength(1);
+  });
+
+  it.each([["delete"], ["rm"], [""], ["owner extra"], ["remove local"]])("refuses %j (exit 2, compose never called)", (args) => {
     const r = onTerminal(`${sh("users.sh", args)}; echo rc=$?`, usersEnv("prod"));
     expect(r.out, r.out).toContain("rc=2");
     expect(calls()).toBe("");

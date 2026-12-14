@@ -128,3 +128,69 @@ export async function selectAnyLogin(db: DbOrTx): Promise<boolean> {
     .limit(1);
   return rows.length === 1;
 }
+
+// ---- user-add / user-remove (docs/plans/login-plan.md C, PR 6) ---------------------------------------------------------
+
+/** The owner's id, if there is an owner. */
+export async function selectOwnerId(db: DbOrTx): Promise<string | undefined> {
+  const [row] = await db.select({ id: user.id }).from(user).where(eq(user.isOwner, true));
+  return row?.id;
+}
+
+/** Whether a learner with this id exists (a new id must not). */
+export async function userExists(db: DbOrTx, id: string): Promise<boolean> {
+  const rows = await db.select({ id: user.id }).from(user).where(eq(user.id, id));
+  return rows.length === 1;
+}
+
+/** A new learner who can sign in once a password is set: no email, not the owner. */
+export async function insertLearner(db: DbOrTx, row: { id: string; name: string; key: string }): Promise<void> {
+  await db.insert(user).values({ id: row.id, name: row.name, email: null, loginName: row.name, loginKey: row.key, isOwner: false });
+}
+
+/** The learner's name and owner flag, locking the row until the transaction ends (user-remove). */
+export async function lockUser(db: DbOrTx, id: string) {
+  const [row] = await db.select({ loginName: user.loginName, isOwner: user.isOwner }).from(user).where(eq(user.id, id)).for("update");
+  return row;
+}
+
+export async function countUsers(db: DbOrTx): Promise<number> {
+  const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(user);
+  return Number(row?.n ?? 0);
+}
+
+/**
+ * Every column that points at a learner, from the database's own catalog (not schema.ts): the single-column foreign keys
+ * to "user" with their ON DELETE rule (pg_constraint.confdeltype: c cascade, n set null, d set default, r restrict,
+ * a no action), and every public column named user_id WITHOUT such a key (on_delete null: its rows would outlive the learner).
+ */
+export async function selectLearnerColumns(db: DbOrTx): Promise<{ table: string; column: string; onDelete: string | null }[]> {
+  const rows = await db.execute<{ table: string; column: string; on_delete: string | null }>(sql`
+    SELECT c.relname AS table, a.attname AS column, f.confdeltype::text AS on_delete
+    FROM pg_constraint f
+    JOIN pg_class c ON c.oid = f.conrelid
+    JOIN pg_attribute a ON a.attrelid = f.conrelid AND a.attnum = f.conkey[1]
+    WHERE f.contype = 'f' AND f.confrelid = 'public."user"'::regclass AND cardinality(f.conkey) = 1
+    UNION ALL
+    SELECT c.relname, a.attname, NULL
+    FROM pg_attribute a
+    JOIN pg_class c ON c.oid = a.attrelid
+    WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r', 'p') AND a.attname = 'user_id' AND NOT a.attisdropped
+      AND NOT EXISTS (
+        SELECT 1 FROM pg_constraint f
+        WHERE f.contype = 'f' AND f.conrelid = c.oid AND f.confrelid = 'public."user"'::regclass AND a.attnum = ANY (f.conkey))
+    ORDER BY 1, 2`);
+  return [...rows].map((r) => ({ table: r.table, column: r.column, onDelete: r.on_delete }));
+}
+
+/** How many rows of `table` have `column` = userId (names come from the catalog above, quoted as identifiers). */
+export async function countRowsOf(db: DbOrTx, table: string, column: string, userId: string): Promise<number> {
+  const rows = await db.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM ${sql.identifier("public")}.${sql.identifier(table)} WHERE ${sql.identifier(column)} = ${userId}`);
+  return Number([...rows][0]?.n ?? 0);
+}
+
+/** Deletes the learner; the foreign keys take every row of theirs with them (or set it to null where the schema says so). */
+export async function deleteUser(db: DbOrTx, id: string): Promise<number> {
+  const rows = await db.delete(user).where(eq(user.id, id)).returning({ id: user.id });
+  return rows.length;
+}

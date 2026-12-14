@@ -7,7 +7,21 @@ import { checkpointFixture } from "@/lib/answers/test-content";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getLesson, getTaughtWords } from "@/lib/content/repo";
 import type { ReviewInput } from "@/lib/srs/contract";
-import { user } from "@/db/schema";
+import {
+  activityDays,
+  aiCalls,
+  attempts,
+  checkIns,
+  checkpointResults,
+  jigsawPieces,
+  jigsawSolved,
+  progress,
+  pushSubscriptions,
+  recordings,
+  reminderSettings,
+  streaks,
+  user,
+} from "@/db/schema";
 import { setLoginName, setOwnerAccount, setPassword } from "@/lib/auth/accounts";
 import { createSession } from "@/lib/auth/session";
 import { ensureLocalUser, ensureProfile } from "./local-user";
@@ -57,6 +71,34 @@ export async function testSession(
     await setPassword(db, userId, TEST_PASSWORD, now);
   }
   return (await createSession(db, userId, now)).token;
+}
+
+/**
+ * At least one row in EVERY table that holds a learner's data (besides `user`, `user_password`, `sessions`), written directly:
+ * the user-remove tests (src/lib/auth/learners.int.test.ts) delete a learner and check that each table loses that learner's
+ * rows and keeps everyone else's. A new table with a user_id fails the "covers every table" test there until it is added here.
+ */
+export async function seedEveryLearnerTable(db: Db, userId: string, now = NOW): Promise<void> {
+  const day = "2026-11-25";
+  await ensureProfile(db, userId, now);
+  await db.insert(progress).values({ userId, day: 1, status: "done", score: 0.9, startedAt: now, completedAt: now });
+  await db.insert(attempts).values([
+    { userId, exerciseId: "d001-listen-01", day: 1, skill: "listening", exerciseType: "listen_choose", correct: true, createdAt: now },
+    { userId, exerciseId: "d001-write-01", day: 1, skill: "writing", exerciseType: "arrange", correct: false, createdAt: now },
+  ]);
+  await db.insert(checkpointResults).values({ id: randomUUID(), userId, afterDay: 30, score: 0.5, skills: [], startedAt: now, completedAt: now });
+  // the review tables are imported only by src/db/queries/srs.ts (ESLint): plain SQL here
+  await db.execute(dsql`INSERT INTO srs_cards (user_id, vocab_id, direction) VALUES (${userId}, 'v-cat', 'en_th')`);
+  await db.execute(dsql`INSERT INTO srs_reviews (user_id, vocab_id, direction, rating, reviewed_at, state_after) VALUES (${userId}, 'v-cat', 'en_th', 3, ${now.toISOString()}::timestamptz, '{}'::jsonb)`);
+  await db.insert(recordings).values({ userId, exerciseId: "d001-speak-01", objectKey: `test/${userId}` });
+  await db.insert(streaks).values({ userId, current: 1, longest: 1, lastActiveDate: day });
+  await db.insert(activityDays).values({ userId, localDate: day });
+  await db.insert(checkIns).values({ userId, localDate: day, id: randomUUID(), checkedInAt: now, source: "button" });
+  await db.insert(jigsawPieces).values({ userId, picture: 1, piece: 0, id: randomUUID(), cost: 5, boughtAt: now });
+  await db.insert(jigsawSolved).values({ userId, picture: 1, id: randomUUID(), piecesOpen: 1, solvedAt: now });
+  await db.insert(aiCalls).values({ userId, feature: "writing", model: "test-model", inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: 10, outcome: "ok", createdAt: now, finishedAt: now });
+  await db.insert(pushSubscriptions).values({ userId, endpoint: `https://push.invalid/${userId}`, p256dh: "test", auth: "test" });
+  await db.insert(reminderSettings).values({ userId });
 }
 
 export function attemptItem(exerciseId: string, answer: AttemptAnswer, over: Partial<AttemptInput> = {}): AttemptInput {

@@ -249,6 +249,12 @@ describe("Settings page", () => {
     expect(screen.queryByRole("region", { name: "รายการที่รอส่ง" })).toBeNull();
   });
 
+  it("tells the waiting-queue card whether this learner is the owner (only the owner may drop another learner's answers)", async () => {
+    const { PendingQueueCard } = await import("@/components/settings/PendingQueueCard");
+    const page = (await SettingsPage()) as unknown as { props: { children: { type: unknown; props: { isOwner?: boolean } }[] } };
+    expect(page.props.children.find((c) => c && c.type === PendingQueueCard)?.props.isOwner).toBe(true);
+  });
+
   it("is rendered on every request (the AI status comes from the server's environment, never baked in at build time)", () => {
     expect(dynamic).toBe("force-dynamic");
   });
